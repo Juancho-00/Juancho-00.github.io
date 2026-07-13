@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Portafolio de Juan — Consultoría Financier, Ciencia de Datos y Análisis de Datos." />
+  <meta name="keywords" content="Análisis de datos, Ciencia de datos, Finanzas, Consultoría, Power BI, Python, SQL, Colombia, Medellín" />
+  <meta property="og:title" content="Juan | Finance · Data · Insights" />
+  <meta property="og:description" content="Consultor especializado en análisis de datos y finanzas. Transformo datos en decisiones estratégicas." />
+  <meta property="og:type" content="website" />
+  <title>Juan | Finance · Data · Insights</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Bebas Neue (nombre hero) + Raleway (headings) + Lato (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <!-- AOS – Animaciones scroll -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+  <!-- CSS propio -->
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body id="page-top">
+
+<!-- ╔══════════════════════════════════════╗
+     ║            NAVBAR                    ║
+     ╚══════════════════════════════════════╝ -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#page-top">INICIO</a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#description">Sobre Mí</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portafolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonial">Testimonios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<header id="home" class="hero-section d-flex flex-column align-items-center justify-content-center">
+
+  <div class="hero-name-top">Juan</div>
+
+  <div class="hero-icon-center">
+    <div class="dollar-badge">
+      <i class="fas fa-dollar-sign"></i>
+    </div>
+  </div>
+
+  <div class="hero-name-bottom">Quintero</div>
+
+  <hr class="hero-divider" />
+
+  <!-- Redes sociales — igual posición y estilo que Yan Holtz -->
+  <ul class="hero-social-links list-unstyled d-flex gap-3 mb-4">
+    <li><a href="https://www.linkedin.com/in/juan-quintero-354a09289" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>    
+    <li><a href="https://github.com/Juancho-00" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+  </ul>
+
+  <!-- Bio — mismo tono y estructura que Yan Holtz -->
+  <p class="hero-bio">
+    Soy ingeniero financiero especializado en <strong>finanzas</strong> y 
+    <strong>ciencia de datos</strong>. Conectar el mundo financiero con el poder de los datos es mi pasión,
+    donde transformo información en decisiones de valor.
+  </p>
+
+  <!-- CTAs -->
+  <div class="hero-cta d-flex gap-3 flex-wrap justify-content-center">
+    <a href="#description" class="btn btn-hero-primary">Conóceme</a>
+    <a href="#contact"     class="btn btn-hero-outline">Contacto</a>
+  </div>
+
+  <!-- Flecha scroll -->
+  <a href="#description" class="hero-scroll-arrow" aria-label="Ir a la siguiente sección">
+    <i class="fas fa-chevron-down"></i>
+  </a>
+
+</header>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║         ABOUT ME (#description)      ║
+     ╚══════════════════════════════════════╝ -->
+<section id="description" class="section-white">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-4 text-center mb-5 mb-lg-0" data-aos="fade-right">
+        <img src="img/profile/foto.jpg"
+             alt="Foto de Juan"
+             class="about-photo"
+             onerror="this.style.display='none'; document.getElementById('aboutPlaceholder').style.display='flex';" />
+        <div id="aboutPlaceholder" class="about-photo-placeholder" style="display:none;">
+          <i class="fas fa-user"></i>
+        </div>
+      </div>
+
+      <div class="col-lg-8" data-aos="fade-left">
+
+        <h2 class="about-title">Hola, mi nombre es <strong>Juan.</strong></h2>
+        <div class="section-underline"></div>
+
+        <p class="about-text">
+        Apasionado por transformar datos, siempre me ha interesado entender qué hay detrás de los números, 
+        esa curiosidad me llevó a formarme como ingeniero financiero. Hoy combino finanzas y tecnología para comprender 
+        mejor la información y convertirla en oportunidades de crecimiento.
+        </p>
+        <p class="about-text">
+        A lo largo de mi trayectoria he desarrollado soluciones utilizando herramientas como Excel, Power BI, SQL, Python, R e Inteligencia Artificial, 
+        automatizando procesos, construyendo dashboards, modelos y aplicando metodologías para resolver problemas reales de negocio.
+        </p>
+        <p class="about-text">
+        Como ingeniero financiero los datos me permiten lograr mi objetivo de gestionar de forma óptima el riesgo y la inversión. 
+        Actualmente trabajo desarrollando proyectos que combinan ciencia de datos, análisis de datos, inteligencia de negocios y análisis financiero.  
+        </p>
+
+        <!-- Timeline -->
+        <div class="about-timeline">
+          <div class="tl-item">
+            <span class="tl-year">2023</span>
+            <span class="tl-role">Auxiliar Administrativo · Luisa Chimá S.A.S.</span>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2024</span>
+            <span class="tl-role">Analista SI · Luisa Chimá S.A.S.</span>
+          </div>
+          <div class="tl-item tl-active">
+            <span class="tl-year">2026</span>
+            <span class="tl-role">Coordinador SI · Luisa Chimá S.A.S.</span>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="about-links">
+          <a href="https://www.linkedin.com/in/juan-quintero-354a09289" class="about-link" target="_blank">
+            <i class="fab fa-linkedin me-1"></i>LinkedIn
+          </a>
+          <a href="https://github.com/Juancho-00" class="about-link" target="_blank">
+            <i class="fab fa-github me-1"></i>GitHub
+          </a>
+          <a href="#" class="about-link">
+            <i class="fas fa-file-pdf me-1"></i>CV
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║       SERVICES (#services)           ║
+     ║           Fondo oscuro               ║
+     ╚══════════════════════════════════════╝ -->
+<section id="services" class="section-dark">
+  <div class="container">
+
+    <h2 class="section-title-white text-center" data-aos="fade-up">Servicios</h2>
+    <div class="section-underline mx-auto"></div>
+    <h3 class="section-subtitle-white text-center" data-aos="fade-up">
+      Te ayudo a sacarle mayor provecho a tus datos y finanzas.
+      Ofrezco consultoría y formación.
+    </h3>
+
+    <div class="row g-4 mt-4">
+
+      <!-- Tarjeta 1: Consultoría Financiera -->
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-card" id="serviceConsulting"
+             data-bs-toggle="modal" data-bs-target="#modalConsulting">
+          <div class="service-icon-wrap">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h4 class="service-name">Consultoría Financiera</h4>
+          <p class="service-desc">
+            ¿Necesitas un modelo financiero sólido para tus finanzas personales o charla sobre finanzas?
+            Diseño soluciones financieras personales de acuerdo a tu contexto.
+            Charla sobre finanzas.
+          </p>
+          <span class="service-btn-plus"><i class="fas fa-plus"></i></span>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Consultoría en Datos -->
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card" id="serviceData"
+             data-bs-toggle="modal" data-bs-target="#modalData">
+          <div class="service-icon-wrap">
+            <i class="fas fa-database"></i>
+          </div>
+          <h4 class="service-name">Consultoría en Datos</h4>
+          <p class="service-desc">
+            Proyectos E2E, dashboards interactivos, reportes automatizados 
+            que impulsen decisiones en tu organización.
+          </p>
+          <span class="service-btn-plus"><i class="fas fa-plus"></i></span>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Formación -->
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-card" id="serviceTraining"
+             data-bs-toggle="modal" data-bs-target="#modalTraining">
+          <div class="service-icon-wrap">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <h4 class="service-name">Formación y Capacitación</h4>
+          <p class="service-desc">
+            Talleres y cursos en Python, Power BI, Excel y SQL
+            para equipos y profesionales.
+          </p>
+          <span class="service-btn-plus"><i class="fas fa-plus"></i></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── MODAL: Consultoría Financiera ── -->
+<div class="modal fade" id="modalConsulting" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Consultoría Financiera</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+
+        <h6 class="modal-section-label">Puedo ayudarte con:</h6>
+        <hr class="modal-hr" />
+        <ul>
+          <li>Asesorías financieras personalizadas.</li>
+          <li>Charlas sobre finanzas.</li>
+          <li>Construcción de modelo financiero sólido para tu contexto.</li>
+          <li>Manejo de deuda y estructuración financiera.</li>
+          <li>Modelación de escenarios financieros basado en tus supuestos.</li>
+          <li>Optimización de carteras y toma de decisiones de inversión.</li>
+        </ul>
+
+        <h6 class="modal-section-label mt-4">Contáctame:</h6>
+        <hr class="modal-hr" />
+        <p>
+          Cuéntame sobre tu proyecto ... 
+        </p>
+        <div class="modal-contact-row">
+          <a href="https://www.linkedin.com/in/juan-quintero-354a09289" class="modal-social-btn" target="_blank">
+            <i class="fab fa-linkedin me-1"></i>LinkedIn
+          </a>
+          <a href="mailto:juancho001046@gmail.com" class="modal-social-btn">
+            <i class="fas fa-envelope me-1"></i>Email
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: Consultoría en Datos ── -->
+<div class="modal fade" id="modalData" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Consultoría en Datos</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+
+        <h6 class="modal-section-label">Puedo ayudarte con:</h6>
+        <hr class="modal-hr" />
+        <ul>
+          <li>Proyectos E2E integrando herramientas como Python, R, SQL, Power BI y Excel.</li>
+          <li>Análisis exploratorio de tus datasets con Python, R o SQL.</li>
+          <li>Diseño y construcción de dashboards en Power BI.</li>
+          <li>Limpieza, transformación y modelado de grandes volúmenes de datos (ETL).</li>
+          <li>Modelos predictivos y machine learning aplicado a sectores financieros, comerciales, entre otros.</li>
+          <li>Creación de scripts personalizados para el análisis automático de tus datos.</li>
+        </ul>
+
+        <h6 class="modal-section-label mt-4">Contáctame:</h6>
+        <hr class="modal-hr" />
+        <p>
+          Cuéntame sobre tu proyecto ... 
+        </p>
+        <div class="modal-contact-row">
+          <a href="https://www.linkedin.com/in/juan-quintero-354a09289" class="modal-social-btn" target="_blank">
+            <i class="fab fa-linkedin me-1"></i>LinkedIn
+          </a>
+          <a href="mailto:juancho001046@gmail.com" class="modal-social-btn">
+            <i class="fas fa-envelope me-1"></i>Email
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: Formación ── -->
+<div class="modal fade" id="modalTraining" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Formación y Capacitación</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+
+        <h6 class="modal-section-label">Puedo ayudarte con:</h6>
+        <hr class="modal-hr" />
+        <ul>
+          <li>Talleres de Python aplicado (básico a avanzado).</li>
+          <li>Cursos de Power BI y Excel avanzado para equipos de análisis.</li>
+          <li>Formación en visualización de datos e interpretación de métricas de negocio.</li>
+          <li>Mentoría individual para analistas.</li>
+        </ul>
+
+        <h6 class="modal-section-label mt-4">Contáctame:</h6>
+        <hr class="modal-hr" />
+        <p>
+          Cuéntame sobre tu proyecto ... 
+        </p>
+        <div class="modal-contact-row">
+          <a href="https://www.linkedin.com/in/juan-quintero-354a09289" class="modal-social-btn" target="_blank">
+            <i class="fab fa-linkedin me-1"></i>LinkedIn
+          </a>
+          <a href="mailto:juancho001046@gmail.com" class="modal-social-btn">
+            <i class="fas fa-envelope me-1"></i>Email
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║       PORTFOLIO (#portfolio)         ║
+     ╚══════════════════════════════════════╝ -->
+<section id="portfolio" class="section-white">
+  <div class="container">
+
+    <h2 class="section-title text-center" data-aos="fade-up">Portafolio</h2>
+    <div class="section-underline mx-auto"></div>
+    <h3 class="section-subtitle text-center" data-aos="fade-up">
+      Una muestra de los proyectos en los que he trabajado
+    </h3>
+
+    <!-- Filtros — réplica exacta de los filtros de Yan Holtz -->
+    <div class="portfolio-filters text-center my-4" data-aos="fade-up">
+      <button class="pf-btn active" data-filter="all">Mostrar todo</button>
+      <button class="pf-btn" data-filter="finanzas">Finanzas</button>
+      <button class="pf-btn" data-filter="datos">Ciencia de datos</button>
+      <button class="pf-btn" data-filter="datos">Análisis de datos</button>
+    </div>
+
+    <!-- Grid de proyectos -->
+    <div class="row g-3" id="portfolioGrid">
+
+      <div class="col-lg-4 col-md-6 pf-item finanzas datos" data-aos="fade-up" data-aos-delay="50">
+        <a href="#" class="pf-card" data-bs-toggle="modal" data-bs-target="#pModal1">
+          <img src="img/portfolio/p1.jpg" alt="Dashboard Financiero Ejecutivo"
+               class="pf-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="pf-img-placeholder" style="display:none; background:linear-gradient(135deg,#1e3a5f,#2563eb);">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="pf-card-body">
+            <h5>Dashboard Financiero Ejecutivo</h5>
+            <p>Seguimiento de portafolio de inversiones en tiempo real con alertas automáticas.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6 pf-item modelo datos" data-aos="fade-up" data-aos-delay="100">
+        <a href="#" class="pf-card" data-bs-toggle="modal" data-bs-target="#pModal2">
+          <img src="img/portfolio/p2.jpg" alt="Modelo Predictivo"
+               class="pf-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="pf-img-placeholder" style="display:none; background:linear-gradient(135deg,#1a1a2e,#6b21a8);">
+            <i class="fas fa-brain"></i>
+          </div>
+          <div class="pf-card-body">
+            <h5>Modelo Predictivo de Series de Tiempo</h5>
+            <p>Predicción de tendencias financieras con machine learning en Python.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6 pf-item dashboard datos" data-aos="fade-up" data-aos-delay="150">
+        <a href="#" class="pf-card" data-bs-toggle="modal" data-bs-target="#pModal3">
+          <img src="img/portfolio/p3.jpg" alt="Pipeline Automatizado"
+               class="pf-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="pf-img-placeholder" style="display:none; background:linear-gradient(135deg,#064e3b,#10b981);">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <div class="pf-card-body">
+            <h5>Pipeline de Reportes Automatizados</h5>
+            <p>Automatización completa del proceso de consolidación y reporteo de datos.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6 pf-item finanzas modelo" data-aos="fade-up" data-aos-delay="200">
+        <a href="#" class="pf-card" data-bs-toggle="modal" data-bs-target="#pModal4">
+          <img src="img/portfolio/p4.jpg" alt="Valoración DCF"
+               class="pf-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="pf-img-placeholder" style="display:none; background:linear-gradient(135deg,#7c2d12,#f97316);">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div class="pf-card-body">
+            <h5>Modelo de Valoración DCF</h5>
+            <p>Valoración de empresa fintech colombiana con análisis de sensibilidad completo.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6 pf-item dashboard finanzas" data-aos="fade-up" data-aos-delay="250">
+        <a href="#" class="pf-card" data-bs-toggle="modal" data-bs-target="#pModal5">
+          <img src="img/portfolio/p5.jpg" alt="Control de Gestión"
+               class="pf-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="pf-img-placeholder" style="display:none; background:linear-gradient(135deg,#1e1b4b,#4f46e5);">
+            <i class="fas fa-tachometer-alt"></i>
+          </div>
+          <div class="pf-card-body">
+            <h5>Dashboard de Control de Gestión</h5>
+            <p>Panel de KPIs financieros para seguimiento mensual de resultados corporativos.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6 pf-item datos modelo" data-aos="fade-up" data-aos-delay="300">
+        <a href="#" class="pf-card" data-bs-toggle="modal" data-bs-target="#pModal6">
+          <img src="img/portfolio/p6.jpg" alt="Scoring Crediticio"
+               class="pf-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="pf-img-placeholder" style="display:none; background:linear-gradient(135deg,#134e4a,#0d9488);">
+            <i class="fas fa-project-diagram"></i>
+          </div>
+          <div class="pf-card-body">
+            <h5>Análisis de Riesgo Crediticio</h5>
+            <p>Modelo de scoring con variables financieras y no financieras en Python.</p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── MODALES DE PORTAFOLIO ── -->
+<div class="modal fade" id="pModal1" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Dashboard Financiero Ejecutivo</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+        <div class="pf-modal-img" style="background:linear-gradient(135deg,#1e3a5f,#2563eb);">
+          <i class="fas fa-chart-bar fa-3x"></i>
+        </div>
+        <h6 class="modal-section-label mt-4">Descripción</h6><hr class="modal-hr" />
+        <p>Dashboard interactivo para el seguimiento en tiempo real de un portafolio de inversiones. Permite visualizar rendimientos, distribución de activos, comparación con benchmarks y alertas ante desviaciones significativas.</p>
+        <h6 class="modal-section-label">Herramientas</h6><hr class="modal-hr" />
+        <p>Power BI · SQL Server · Excel · Python</p>
+        <h6 class="modal-section-label">Impacto</h6><hr class="modal-hr" />
+        <p>Redujo el tiempo de preparación de reportes semanales en un <strong>70%</strong>, liberando al equipo para el análisis estratégico.</p>
+        <div class="modal-contact-row">
+          <a href="https://github.com/Juancho-00" class="modal-social-btn" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="pModal2" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Modelo Predictivo de Series de Tiempo</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+        <div class="pf-modal-img" style="background:linear-gradient(135deg,#1a1a2e,#6b21a8);">
+          <i class="fas fa-brain fa-3x"></i>
+        </div>
+        <h6 class="modal-section-label mt-4">Descripción</h6><hr class="modal-hr" />
+        <p>Modelo de predicción aplicado a series de tiempo financieras usando técnicas de machine learning (ARIMA, LSTM, Prophet) para anticipar tendencias de precios e ingresos.</p>
+        <h6 class="modal-section-label">Herramientas</h6><hr class="modal-hr" />
+        <p>Python · Scikit-learn · Pandas · Prophet · Matplotlib</p>
+        <h6 class="modal-section-label">Impacto</h6><hr class="modal-hr" />
+        <p>Precisión del <strong>X%</strong> en la predicción de tendencias, mejorando las decisiones de inversión con fundamento cuantitativo.</p>
+        <div class="modal-contact-row">
+          <a href="https://github.com/Juancho-00" class="modal-social-btn" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="pModal3" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Pipeline de Reportes Automatizados</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+        <div class="pf-modal-img" style="background:linear-gradient(135deg,#064e3b,#10b981);">
+          <i class="fas fa-cogs fa-3x"></i>
+        </div>
+        <h6 class="modal-section-label mt-4">Descripción</h6><hr class="modal-hr" />
+        <p>Pipeline ETL que extrae, transforma y consolida datos desde múltiples fuentes (ERP, SQL, Excel) para generar reportes ejecutivos de forma automática cada semana.</p>
+        <h6 class="modal-section-label">Herramientas</h6><hr class="modal-hr" />
+        <p>Python · SQL · Power BI · Pandas · Openpyxl</p>
+        <h6 class="modal-section-label">Impacto</h6><hr class="modal-hr" />
+        <p>Eliminó el proceso manual, ahorrando más de <strong>10 horas semanales</strong> al equipo de análisis financiero.</p>
+        <div class="modal-contact-row">
+          <a href="https://github.com/Juancho-00" class="modal-social-btn" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="pModal4" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Modelo de Valoración DCF</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+        <div class="pf-modal-img" style="background:linear-gradient(135deg,#7c2d12,#f97316);">
+          <i class="fas fa-calculator fa-3x"></i>
+        </div>
+        <h6 class="modal-section-label mt-4">Descripción</h6><hr class="modal-hr" />
+        <p>Modelo DCF para empresa fintech colombiana en etapa de crecimiento. Incluye análisis de sensibilidad, escenarios optimista/base/pesimista y proyecciones a 5 años.</p>
+        <h6 class="modal-section-label">Herramientas</h6><hr class="modal-hr" />
+        <p>Excel Avanzado · Python · Bloomberg</p>
+        <h6 class="modal-section-label">Impacto</h6><hr class="modal-hr" />
+        <p>Utilizado como soporte para ronda de inversión ante inversionistas institucionales.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="pModal5" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Dashboard de Control de Gestión</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+        <div class="pf-modal-img" style="background:linear-gradient(135deg,#1e1b4b,#4f46e5);">
+          <i class="fas fa-tachometer-alt fa-3x"></i>
+        </div>
+        <h6 class="modal-section-label mt-4">Descripción</h6><hr class="modal-hr" />
+        <p>Panel ejecutivo con KPIs financieros clave para el seguimiento mensual: ingresos, EBITDA, ROE, variación vs. presupuesto y tendencias históricas.</p>
+        <h6 class="modal-section-label">Herramientas</h6><hr class="modal-hr" />
+        <p>Power BI · SQL · Excel · DAX</p>
+        <h6 class="modal-section-label">Impacto</h6><hr class="modal-hr" />
+        <p>Redujo el tiempo de preparación de presentaciones de junta de <strong>3 días a 4 horas</strong>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="pModal6" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-dark">
+      <div class="modal-header modal-header-dark">
+        <h5 class="modal-title modal-title-dark">Análisis de Riesgo Crediticio</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body modal-body-dark">
+        <div class="pf-modal-img" style="background:linear-gradient(135deg,#134e4a,#0d9488);">
+          <i class="fas fa-project-diagram fa-3x"></i>
+        </div>
+        <h6 class="modal-section-label mt-4">Descripción</h6><hr class="modal-hr" />
+        <p>Modelo de scoring que combina variables financieras (flujo de caja, estados de resultados) con no financieras (comportamiento de pago, sector) para clasificar clientes por nivel de riesgo.</p>
+        <h6 class="modal-section-label">Herramientas</h6><hr class="modal-hr" />
+        <p>Python · Scikit-learn · SQL · Random Forest · Logistic Regression</p>
+        <h6 class="modal-section-label">Impacto</h6><hr class="modal-hr" />
+        <p>Mejoró la precisión de clasificación de clientes en riesgo en un <strong>X%</strong> frente al modelo anterior basado en criterios manuales.</p>
+        <div class="modal-contact-row">
+          <a href="https://github.com/Juancho-00" class="modal-social-btn" target="_blank"><i class="fab fa-github me-1"></i>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║    TESTIMONIALS (#testimonial)       ║
+     ║            Fondo oscuro              ║
+     ╚══════════════════════════════════════╝ -->
+<section id="testimonial" class="section-dark">
+  <div class="container">
+
+    <h2 class="section-title-white text-center" data-aos="fade-up">Testimonios</h2>
+    <div class="section-underline mx-auto mb-5"></div>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="fade-up">
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <div class="testimonial-slide">
+            <!-- ⚠️ REEMPLAZA con foto real del referente -->
+            <img src="img/profile/ref1.jpg"
+                 alt="Testimonio 1"
+                 class="testimonial-photo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="testimonial-photo-placeholder" style="display:none;"><i class="fas fa-user"></i></div>
+            <blockquote class="testimonial-quote">
+              "Su capacidad para transformar datos complejos en información accionable fue clave
+              para nuestras decisiones estratégicas. Un profesional riguroso, con visión de negocio
+              y una habilidad excepcional para comunicar conceptos técnicos de forma clara."
+            </blockquote>
+            <p class="testimonial-name">
+              <a href="#" target="_blank">Nombre Apellido</a>
+            </p>
+            <p class="testimonial-role">
+              Cargo · <a href="#" target="_blank">Empresa</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="testimonial-slide">
+            <img src="img/profile/ref2.jpg"
+                 alt="Testimonio 2"
+                 class="testimonial-photo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="testimonial-photo-placeholder" style="display:none;"><i class="fas fa-user"></i></div>
+            <blockquote class="testimonial-quote">
+              "Excelente trabajo en el diseño de nuestro dashboard financiero. Logró entender
+              exactamente lo que necesitábamos y entregó una solución clara, robusta y
+              visualmente impecable. Totalmente recomendado."
+            </blockquote>
+            <p class="testimonial-name">
+              <a href="#" target="_blank">Nombre Apellido</a>
+            </p>
+            <p class="testimonial-role">
+              Cargo · <a href="#" target="_blank">Empresa</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="testimonial-slide">
+            <img src="img/profile/ref3.jpg"
+                 alt="Testimonio 3"
+                 class="testimonial-photo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="testimonial-photo-placeholder" style="display:none;"><i class="fas fa-user"></i></div>
+            <blockquote class="testimonial-quote">
+              "El taller de Python para finanzas fue exactamente lo que nuestro equipo necesitaba.
+              Didáctico, práctico y con casos reales del sector. Lo recomiendo ampliamente a
+              cualquier organización que quiera elevar el nivel analítico de su equipo."
+            </blockquote>
+            <p class="testimonial-name">
+              <a href="#" target="_blank">Nombre Apellido</a>
+            </p>
+            <p class="testimonial-role">
+              Cargo · <a href="#" target="_blank">Empresa</a>
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /carousel-inner -->
+
+      <button class="carousel-control-prev" type="button"
+              data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <i class="fas fa-chevron-left tcarrow"></i>
+      </button>
+      <button class="carousel-control-next" type="button"
+              data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <i class="fas fa-chevron-right tcarrow"></i>
+      </button>
+
+      <!-- Indicadores — igual que Yan Holtz -->
+      <div class="carousel-indicators tc-indicators">
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2"></button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║        CONTACT (#contact)            ║
+     ╚══════════════════════════════════════╝ -->
+<section id="contact" class="section-white">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center" data-aos="fade-up">
+
+        <h2 class="section-title">Contacto</h2>
+        <div class="section-underline mx-auto"></div>
+
+        <!-- Texto idéntico en tono al de Yan Holtz pero adaptado -->
+        <p class="about-text">
+          No dudes en contactarme. Si tienes un proyecto en mente, necesitas asesoramiento
+          en tus finanzas o requieres de una charla, escríbeme y empecemos a trabajar juntos.
+        </p>
+
+        <!-- Botones de contacto -->
+        <div class="contact-btns-row">
+          <a href="https://linkedin.com/in/tu-perfil" class="contact-btn-item" target="_blank">
+            <i class="fab fa-linkedin me-2"></i>LinkedIn
+          </a>
+          <a href="mailto:juancho001046@gmail.com" class="contact-btn-item" target="_blank">
+            <i class="fas fa-envelope me-2"></i>Email
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║            FOOTER                    ║
+     ╚══════════════════════════════════════╝ -->
+<footer class="site-footer">
+  <div class="container text-center">
+    <ul class="footer-social list-unstyled d-flex justify-content-center gap-4 mb-3">
+      <li><a href="https://linkedin.com/in/tu-perfil" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>      
+      <li><a href="https://github.com/Juancho-00" target="_blank"><i class="fab fa-github"></i></a></li>
+    </ul>
+    <p class="footer-copy">Copyright © Juan 2025</p>
+    <p class="footer-links">
+      <a href="#">Política de Privacidad</a> &nbsp;·&nbsp; <a href="#">Términos de Uso</a>
+    </p>
+  </div>
+</footer>
+
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
