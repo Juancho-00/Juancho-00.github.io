@@ -1,15 +1,14 @@
 ---
-import "@fontsource/bitter/latin-500.css";
-import "@fontsource/bitter/latin-700.css";
-import "@fontsource/roboto/latin-300.css";
-import "@fontsource/roboto/latin-400.css";
-import "@fontsource/roboto/latin-700.css";
-import "@fontsource/fira-mono/latin-400.css";
-import "@fontsource/fira-mono/latin-500.css";
-import "../styles/global.css";
+import '@fontsource/bitter/latin-500.css';
+import '@fontsource/bitter/latin-700.css';
+import '@fontsource/roboto/latin-300.css';
+import '@fontsource/roboto/latin-400.css';
+import '@fontsource/roboto/latin-700.css';
+import '@fontsource/fira-mono/latin-400.css';
+import '@fontsource/fira-mono/latin-500.css';
+import '../styles/global.css';
 const { titulo, descripcion } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="es">
   <head>
@@ -21,5 +20,8 @@ const { titulo, descripcion } = Astro.props;
   </head>
   <body>
     <slot />
+    <script>
+      import '../scripts/etiquetas.js';
+    </script>
   </body>
 </html>

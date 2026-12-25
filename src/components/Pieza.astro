@@ -1,0 +1,142 @@
+---
+// Marco común de los proyectos interactivos: la pieza va en el espacio principal y la ficha al lado o debajo.
+const {
+  id,
+  titulo,
+  cifras,
+  nota,
+  tecnologias,
+  repo,
+  ancha = false,
+} = Astro.props;
+---
+
+<article id={id} class:list={{ ancha }}>
+  <div class="pieza">
+    <slot />
+  </div>
+  <div class="ficha">
+    <div class="relato">
+      <h3>{titulo}</h3>
+      <slot name="texto" />
+    </div>
+    <div class="datos">
+      <dl>
+        {cifras.map(([valor, nombre]: string[]) => (
+          <div>
+            <dt>{nombre}</dt>
+            <dd>{valor}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="chips">
+        {tecnologias.map((t: string) => (
+          <span>{t}</span>
+        ))}
+      </p>
+    </div>
+    <p class="nota">{nota}</p>
+    <a class="boton claro" href={repo}>
+      Ver el código
+    </a>
+  </div>
+</article>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    background: #fff;
+    border: 1px solid var(--linea);
+  }
+  .pieza {
+    padding: 24px;
+    border-right: 1px solid var(--linea);
+  }
+  .ficha {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  h3 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+  .datos {
+    width: 100%;
+  }
+  dl {
+    margin: 0 0 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    border-block: 1px solid var(--linea);
+    padding-block: 14px;
+  }
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  dt {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--suave);
+  }
+  dd {
+    margin: 0;
+    font: 700 22px/1.3 var(--titulos);
+  }
+  .nota {
+    font-size: 14px;
+    color: var(--suave);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chips span {
+    padding: 2px 9px;
+    border: 1px solid var(--linea);
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .boton {
+    margin-top: auto;
+  }
+  .ancha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ancha .pieza {
+    border-right: 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  @media (min-width: 761px) {
+    .ancha .ficha {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 40px;
+      align-items: start;
+    }
+    .ancha .boton {
+      justify-self: start;
+    }
+  }
+  @media (max-width: 760px) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pieza {
+      border-right: 0;
+      border-bottom: 1px solid var(--linea);
+      padding: 18px;
+    }
+    .ficha {
+      padding: 22px 18px;
+    }
+  }
+</style>

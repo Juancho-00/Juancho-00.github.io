@@ -1,0 +1,140 @@
+---
+import Encabezado from "./Encabezado.astro";
+import { categorias, proyectos } from "../data/contenido.js";
+const dibujos = import.meta.glob<string>("../assets/miniaturas/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+---
+
+<section id="portafolio" class="seccion franja">
+  <div class="contenedor">
+    <Encabezado etiqueta="trabajo" titulo="Portafolio" />
+    <p class="entrada">
+      Todo el código está abierto. Las gráficas de las portadas salen de los
+      datos de cada proyecto.
+    </p>
+    <div class="filtros" role="group" aria-label="Filtrar proyectos">
+      <button aria-pressed="true" data-filtro="">
+        Todos
+      </button>
+      {categorias.map((c) => (
+        <button aria-pressed="false" data-filtro={c.id}>
+          {c.texto}
+        </button>
+      ))}
+    </div>
+    <ul id="rejilla">
+      {proyectos.map((p) => (
+        <li data-tipo={p.tipo}>
+          <a href={p.destino}>
+            <span
+              class="dibujo"
+              set:html={dibujos[`../assets/miniaturas/${p.id}.svg`]}
+            />
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const botones = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-filtro]"),
+  ];
+  const tarjetas = [...document.querySelectorAll<HTMLElement>("#rejilla li")];
+  for (const boton of botones) {
+    boton.addEventListener("click", () => {
+      botones.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === boton)),
+      );
+      tarjetas.forEach(
+        (t) =>
+          (t.hidden =
+            !!boton.dataset.filtro && t.dataset.tipo !== boton.dataset.filtro),
+      );
+    });
+  }
+</script>
+
+<style>
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0;
+  }
+  button {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--linea);
+    border-radius: 3px;
+    background: #fff;
+    color: var(--tinta);
+    font: 400 14px/1 var(--titulos);
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: #9fb0c3;
+  }
+  button[aria-pressed="true"] {
+    background: var(--boton);
+    border-color: var(--boton);
+    color: #fff;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  li[hidden] {
+    display: none;
+  }
+  a {
+    display: block;
+    text-decoration: none;
+  }
+  .dibujo {
+    display: block;
+    border: 1px solid var(--linea);
+    background: #fff;
+    margin-bottom: 12px;
+    transition: border-color 0.15s;
+  }
+  .dibujo :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  a:hover .dibujo {
+    border-color: var(--acento);
+  }
+  a:hover h3 {
+    color: var(--acento);
+  }
+  h3 {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  li p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--suave);
+  }
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 14px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import Encabezado from "./Encabezado.astro";
+import Walmart from "./Walmart.astro";
+---
+
+<section id="proyectos" class="seccion">
+  <div class="contenedor">
+    <Encabezado etiqueta="interactivo" titulo="Proyectos que puedes tocar" />
+    <p class="entrada">
+      Un repositorio se lee. Este también se opera: rompe el pipeline y mira
+      cómo se recupera.
+    </p>
+    <div class="piezas">
+      <Walmart />
+    </div>
+  </div>
+</section>
+
+<style>
+  .piezas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 32px;
+  }
+</style>
