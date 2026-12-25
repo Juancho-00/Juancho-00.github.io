@@ -1,0 +1,57 @@
+---
+import puntos from "../assets/miniaturas/vehicles.svg?raw";
+const fondo = puntos.replace(
+  "<svg ",
+  '<svg preserveAspectRatio="xMidYMid slice" ',
+);
+---
+
+<section>
+  <div class="fondo" aria-hidden="true" set:html={fondo} />
+  <div class="contenedor">
+    <h2>Una app abierta para explorar autos usados</h2>
+    <p>
+      Arma tus propias gráficas con anuncios de Estados Unidos y mira cómo cae
+      el precio con el kilometraje.
+    </p>
+    <a class="boton" href="https://vehicles-dashboard-jpq.onrender.com">
+      Abrir Vehicles Dashboard
+    </a>
+    <small>
+      Está en un servidor gratuito: puede tardar un minuto en despertar.
+    </small>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    overflow: hidden;
+    padding-block: 110px;
+    background: #eef5f3;
+    text-align: center;
+  }
+  .fondo {
+    position: absolute;
+    inset: -30px;
+    filter: blur(5px);
+    opacity: 0.5;
+  }
+  .fondo :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .contenedor {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+  p {
+    font-size: 17px;
+  }
+  small {
+    font-size: 13px;
+    color: #465569;
+  }
+</style>

@@ -1,0 +1,176 @@
+---
+import Encabezado from "./Encabezado.astro";
+import { enlaces } from "../data/perfil.js";
+import commits from "../data/commits.json";
+
+const dias = commits.dias as Record<string, number>;
+const hasta = new Date(commits.hasta + "T00:00:00Z");
+const SEMANAS = 26;
+const inicio = new Date(hasta);
+inicio.setUTCDate(hasta.getUTCDate() - hasta.getUTCDay() - (SEMANAS - 1) * 7);
+const nivel = (n: number) =>
+  n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4;
+const mes = new Intl.DateTimeFormat("es-CO", {
+  month: "short",
+  timeZone: "UTC",
+});
+const larga = new Intl.DateTimeFormat("es-CO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const semanas = Array.from({ length: SEMANAS }, (_, s) =>
+  Array.from({ length: 7 }, (_, d) => {
+    const fecha = new Date(inicio);
+    fecha.setUTCDate(inicio.getUTCDate() + s * 7 + d);
+    const n = dias[fecha.toISOString().slice(0, 10)] ?? 0;
+    return { fecha, n, futuro: fecha > hasta };
+  }),
+);
+const meses = semanas.map((s, i) => {
+  const primero = s.find((d) => d.fecha.getUTCDate() === 1);
+  return primero && i < SEMANAS - 1
+    ? mes.format(primero.fecha).replace(".", "")
+    : "";
+});
+const total = Object.values(dias).reduce((a, b) => a + b, 0);
+---
+
+<section id="github" class="seccion">
+  <div class="contenedor">
+    <Encabezado
+      etiqueta="abierto"
+      titulo="GitHub"
+      enlace={{ texto: "Juancho-00", destino: enlaces.github }}
+    />
+    <p class="entrada">
+      Lo que aprendo queda en un repositorio público: el código, los datos y
+      también las limitaciones de cada proyecto.
+    </p>
+    <div class="tarjeta">
+      <p>
+        <strong>{total} commits</strong> en {commits.repos} repositorios
+        públicos durante el segundo semestre de 2026
+      </p>
+      <div
+        class="calendario"
+        role="img"
+        aria-label={`Mapa de ${total} commits por día hasta el ${larga.format(hasta)}`}
+      >
+        <span></span>
+        {meses.map((m) => (
+          <span class="mes">{m}</span>
+        ))}
+        {[0, 1, 2, 3, 4, 5, 6].map((d) => (
+          <>
+            <span class="dia">
+              {({ 1: "lun", 3: "mié", 5: "vie" } as Record<number, string>)[d]}
+            </span>
+            {semanas.map((s) =>
+              s[d].futuro ? (
+                <span></span>
+              ) : (
+                <span
+                  class={`casilla n${nivel(s[d].n)}`}
+                  title={`${s[d].n} commits, ${larga.format(s[d].fecha)}`}
+                ></span>
+              ),
+            )}
+          </>
+        ))}
+      </div>
+      <div class="pie">
+        <span>Datos al {larga.format(hasta)}</span>
+        <span class="escala">
+          Menos <i class="casilla n0"></i>
+          <i class="casilla n1"></i>
+          <i class="casilla n2"></i>
+          <i class="casilla n3"></i>
+          <i class="casilla n4"></i> Más
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tarjeta {
+    margin-top: 32px;
+    padding: 24px;
+    border: 1px solid var(--linea);
+    border-radius: 5px;
+  }
+  .calendario {
+    display: grid;
+    grid-template-columns: 34px repeat(26, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 18px;
+  }
+  .mes,
+  .dia {
+    font-size: 12px;
+    line-height: 1;
+    color: var(--suave);
+    white-space: nowrap;
+  }
+  .mes {
+    height: 16px;
+    overflow: visible;
+    width: 0;
+  }
+  .dia {
+    align-self: center;
+  }
+  .casilla {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: #ebeff4;
+  }
+  .n1 {
+    background: #bfe0d6;
+  }
+  .n2 {
+    background: #86c4b1;
+  }
+  .n3 {
+    background: #4ba38a;
+  }
+  .n4 {
+    background: #226b58;
+  }
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--suave);
+  }
+  .escala {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .escala .casilla {
+    width: 12px;
+  }
+  @media (max-width: 640px) {
+    .tarjeta {
+      padding: 16px;
+    }
+    .calendario {
+      grid-template-columns: repeat(26, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .dia,
+    .calendario > span:first-child {
+      display: none;
+    }
+    .calendario .casilla {
+      border-radius: 2px;
+    }
+  }
+</style>
