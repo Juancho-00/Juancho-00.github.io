@@ -1,44 +1,115 @@
 ---
-import Logo from './Logo.astro';
-import { menu, enlaces } from '../data/perfil.js';
+import Logo from "./Logo.astro";
+import { menu, enlaces } from "../data/perfil.js";
 ---
+
 <nav aria-label="Principal">
   <div class="contenedor barra">
-    <a class="marca" href="#inicio" aria-label="Ir al inicio"><Logo /></a>
-    <button id="abrir-menu" class="plegar" aria-expanded="false" aria-controls="enlaces-menu" aria-label="Abrir el menú">
-      <span></span><span></span><span></span>
+    <a class="marca" href="#inicio" aria-label="Ir al inicio">
+      <Logo />
+    </a>
+    <button
+      id="abrir-menu"
+      class="plegar"
+      aria-expanded="false"
+      aria-controls="enlaces-menu"
+      aria-label="Abrir el menú"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
     <div id="enlaces-menu" class="enlaces">
-      {menu.map((m) => <a href={m.destino}>{m.texto}</a>)}
-      <a href={enlaces.cv} download>CV</a>
-      <a class="boton" href={`mailto:${enlaces.correo}`}>Contacto</a>
+      {menu.map((m) => (
+        <a href={m.destino}>{m.texto}</a>
+      ))}
+      <a href={enlaces.cv} download>
+        CV
+      </a>
+      <a class="boton" href={`mailto:${enlaces.correo}`}>
+        Contacto
+      </a>
     </div>
   </div>
 </nav>
 
 <script>
-  const boton = document.getElementById('abrir-menu')!;
-  const panel = document.getElementById('enlaces-menu')!;
+  const boton = document.getElementById("abrir-menu")!;
+  const panel = document.getElementById("enlaces-menu")!;
   const cambiar = (abierto: boolean) => {
-    panel.classList.toggle('abierto', abierto);
-    boton.setAttribute('aria-expanded', String(abierto));
+    panel.classList.toggle("abierto", abierto);
+    boton.setAttribute("aria-expanded", String(abierto));
   };
-  boton.addEventListener('click', () => cambiar(!panel.classList.contains('abierto')));
-  panel.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && cambiar(false));
+  boton.addEventListener("click", () =>
+    cambiar(!panel.classList.contains("abierto")),
+  );
+  panel.addEventListener(
+    "click",
+    (e) => (e.target as HTMLElement).closest("a") && cambiar(false),
+  );
 </script>
 
 <style>
-  nav { position: sticky; top: 0; z-index: 10; height: 64px; background: rgb(255 255 255 / .55); backdrop-filter: blur(10px); }
-  .barra { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-  .marca { display: flex; }
-  .enlaces { display: flex; align-items: center; gap: 24px; }
-  .enlaces a:not(.boton) { font-size: 14px; font-weight: 300; text-transform: uppercase; text-decoration: none; }
-  .enlaces a:not(.boton):hover { color: var(--acento); }
-  .plegar { display: none; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 64px;
+    background: rgb(255 255 255 / 0.55);
+    backdrop-filter: blur(10px);
+  }
+  .barra {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .marca {
+    display: flex;
+  }
+  .enlaces {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .enlaces a:not(.boton) {
+    font-size: 14px;
+    font-weight: 300;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .enlaces a:not(.boton):hover {
+    color: var(--acento);
+  }
+  .plegar {
+    display: none;
+  }
   @media (max-width: 760px) {
-    .plegar { display: grid; gap: 5px; width: 44px; height: 44px; place-content: center; background: none; border: 0; }
-    .plegar span { width: 20px; height: 2px; background: var(--tinta); }
-    .enlaces { display: none; position: absolute; inset: 64px 0 auto; flex-direction: column; padding: 20px; background: #fff; border-bottom: 1px solid var(--linea); }
-    .enlaces.abierto { display: flex; }
+    .plegar {
+      display: grid;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      place-content: center;
+      background: none;
+      border: 0;
+    }
+    .plegar span {
+      width: 20px;
+      height: 2px;
+      background: var(--tinta);
+    }
+    .enlaces {
+      display: none;
+      position: absolute;
+      inset: 64px 0 auto;
+      flex-direction: column;
+      padding: 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--linea);
+    }
+    .enlaces.abierto {
+      display: flex;
+    }
   }
 </style>

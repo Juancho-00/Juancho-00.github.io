@@ -1,0 +1,59 @@
+---
+import Encabezado from "./Encabezado.astro";
+import { herramientas } from "../data/contenido.js";
+---
+
+<section id="herramientas" class="seccion">
+  <div class="contenedor">
+    <Encabezado etiqueta="stack" titulo="Herramientas" />
+    <p class="entrada">
+      Con esto llevo un dato desde su origen hasta la decisión.
+    </p>
+    <ul>
+      {herramientas.map((h) => (
+        <li>
+          <span class="tema">{h.tema}</span>
+          <div>
+            <h3>{h.titulo}</h3>
+            <p>{h.detalle}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--linea);
+  }
+  li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  .tema {
+    align-self: start;
+    font: 400 13px/26px var(--mono);
+    color: var(--suave);
+  }
+  h3 {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  li p {
+    font-size: 14px;
+    color: var(--suave);
+  }
+  @media (max-width: 640px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

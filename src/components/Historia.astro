@@ -1,0 +1,148 @@
+---
+import Encabezado from "./Encabezado.astro";
+import { recorrido } from "../data/contenido.js";
+import { enlaces } from "../data/perfil.js";
+---
+
+<section id="historia" class="seccion">
+  <div class="contenedor">
+    <Encabezado etiqueta="sobre mí" titulo="Mi historia" />
+    <div class="cuerpo">
+      <img
+        src="/juan-quintero.jpg"
+        width="600"
+        height="600"
+        alt="Juan Pablo Quintero"
+        loading="lazy"
+      />
+      <div class="texto">
+        <p>
+          Soy paisa e ingeniero y por acá a uno le enseñan a no vararse. En 2023
+          era auxiliar administrativo y pasar a mano los pedidos de la tienda en
+          línea al ERP se llevaba 4 horas. Me puse a la tarea de automatizarlo y
+          quedó en 15 minutos.
+        </p>
+        <p>
+          Ahí le cogí el gusto a los datos y le metí la ficha: pasé de auxiliar
+          a analista, y de analista a coordinador de sistemas de información.
+          Integré Shopify con Siesa, organicé los reportes del ERP en un esquema
+          estrella y armé los tableros de ventas, presupuesto y rentabilidad.
+        </p>
+        <p>
+          A la par saqué adelante la carrera de{" "}
+          <strong>Ingeniería Financiera</strong>. Por eso no me basta con que el
+          pipeline corra: los datos deben conectar con el negocio y sobre todo
+          en la cuenta de resultados.
+        </p>
+        <p>
+          Hoy soy analista de datos en Adverax y sigo estudiando: una
+          especialización en Finanzas y un bootcamp de Ciencia de Datos. Y esto
+          apenas está cogiendo vuelo.
+        </p>
+        <a class="boton" href={enlaces.linkedin}>
+          Conversemos en LinkedIn
+        </a>
+      </div>
+    </div>
+    <ol>
+      {recorrido.map((r) => (
+        <li>
+          <span class="fecha">{r.fecha}</span>
+          <strong>{r.cargo}</strong>
+          <span>{r.lugar}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cuerpo {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 32px;
+    align-items: start;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .texto {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  .texto .boton {
+    margin-top: 8px;
+  }
+  ol {
+    list-style: none;
+    margin: 72px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  li {
+    position: relative;
+    padding: 24px 16px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--suave);
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 18px;
+    right: 6px;
+    border-top: 1.5px solid var(--tinta);
+  }
+  li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #62b39c;
+  }
+  li strong {
+    display: block;
+    font-weight: 500;
+    color: var(--tinta);
+  }
+  .fecha {
+    display: block;
+    font: 400 13px/1.8 var(--mono);
+  }
+  @media (max-width: 760px) {
+    .cuerpo {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    img {
+      width: 200px;
+    }
+    ol {
+      grid-template-columns: 1fr;
+      margin-top: 48px;
+    }
+    li {
+      padding: 0 0 26px 30px;
+    }
+    li::before {
+      top: 20px;
+      bottom: 2px;
+      left: 5px;
+      right: auto;
+      border: 0;
+      border-left: 1.5px solid var(--tinta);
+    }
+    li::after {
+      top: 5px;
+    }
+  }
+</style>
