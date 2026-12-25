@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { enlaces } from '../data/perfil.js';
+import { inicio } from '../data/inicio.js';
+---
+<header id="inicio">
+  <div class="contenido">
+    <p class="nombre"><span>JUAN</span><Logo size={58} /><span>QUINTERO</span></p>
+    <div class="titular">
+      <span class="etiqueta">Hola</span>
+      <h1>{inicio.titulo}</h1>
+    </div>
+    <p class="resumen" set:html={inicio.texto} />
+    <p class="remate">{inicio.remate}</p>
+    <div class="acciones">
+      <a class="boton" href="#proyectos">Ver proyectos</a>
+      <a class="boton claro" href={enlaces.cv} download>Descargar CV</a>
+    </div>
+    <p class="redes">
+      <a href={enlaces.linkedin}>LinkedIn</a>
+      <a href={enlaces.github}>GitHub</a>
+      <a href={`mailto:${enlaces.correo}`}>Correo</a>
+    </p>
+  </div>
+</header>
+
+<style>
+  header { position: relative; min-height: calc(100svh - 64px); display: grid; place-items: center; overflow: hidden; }
+  .contenido { position: relative; padding: 24px 20px 130px; text-align: center; }
+  .nombre { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 21px; letter-spacing: 1px; margin-bottom: 34px; }
+  .nombre span { flex: 1; } .nombre span:first-child { text-align: right; } .nombre span:last-child { text-align: left; }
+  .titular { position: relative; width: fit-content; margin-inline: auto; }
+  .titular .etiqueta { position: absolute; left: -22px; top: -26px; }
+  h1 { font-size: clamp(34px, 4.6vw, 50px); line-height: 1.2; }
+  .resumen { max-width: 520px; margin: 22px auto 16px; line-height: 1.75; }
+  .remate { font: 700 21px/1.35 var(--titulos); margin-bottom: 28px; text-wrap: balance; }
+  .acciones { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .redes { display: flex; justify-content: center; gap: 24px; margin-top: 26px; }
+  .redes a { color: var(--suave); text-decoration: none; padding: 6px 0; }
+  .redes a:hover { color: var(--acento); }
+  @media (max-width: 700px) {
+    .titular .etiqueta { left: 0; }
+    .contenido { padding-bottom: 150px; }
+  }
+</style>

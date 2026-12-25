@@ -1,21 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Menu from '../components/Menu.astro';
+import Inicio from '../components/Inicio.astro';
 ---
 <Base
   titulo="Juan Quintero, Data Engineer"
   descripcion="Portafolio de Juan Pablo Quintero, Data Engineer y Analytics Engineer en Medellín, Colombia."
 >
-  <main class="contenedor seccion">
-    <span class="etiqueta">Hola</span>
-    <h1>Pongo los datos a producir.</h1>
-    <p class="entrada">Soy <strong>Data Engineer</strong> e ingeniero financiero.</p>
-    <div class="acciones">
-      <a class="boton" href="#">Ver proyectos</a>
-      <a class="boton claro" href="#">Descargar CV</a>
-    </div>
-  </main>
+  <Menu />
+  <Inicio />
 </Base>
-
-<style>
-  .acciones { display: flex; gap: 10px; margin-top: 24px; }
-</style>
