@@ -1,0 +1,30 @@
+---
+import Encabezado from "./Encabezado.astro";
+import Walmart from "./Walmart.astro";
+import BetaBank from "./BetaBank.astro";
+import Nova from "./Nova.astro";
+---
+
+<section id="proyectos" class="seccion">
+  <div class="contenedor">
+    <Encabezado etiqueta="interactivo" titulo="Proyectos que puedes tocar" />
+    <p class="entrada">
+      Un repositorio se lee. Estos tres también se operan: rompe un pipeline,
+      decide a qué cliente llamar y pon a andar una fábrica.
+    </p>
+    <div class="piezas">
+      <Walmart />
+      <BetaBank />
+      <Nova />
+    </div>
+  </div>
+</section>
+
+<style>
+  .piezas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 32px;
+  }
+</style>

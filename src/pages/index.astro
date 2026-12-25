@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Menu from "../components/Menu.astro";
+import Inicio from "../components/Inicio.astro";
+import Servicios from "../components/Servicios.astro";
+import Resultados from "../components/Resultados.astro";
+import Destacados from "../components/Destacados.astro";
+import Aplicacion from "../components/Aplicacion.astro";
+import Historia from "../components/Historia.astro";
+import Formacion from "../components/Formacion.astro";
+import Herramientas from "../components/Herramientas.astro";
+import Portafolio from "../components/Portafolio.astro";
+import GitHub from "../components/GitHub.astro";
+import Contacto from "../components/Contacto.astro";
+---
+
+<Base
+  titulo="Juan Quintero, Data Engineer"
+  descripcion="Portafolio de Juan Pablo Quintero, Data Engineer y Analytics Engineer en Medellín, Colombia."
+>
+  <Menu />
+  <Inicio />
+  <main>
+    <Servicios />
+    <Resultados />
+    <Destacados />
+    <Aplicacion />
+    <Historia />
+    <Formacion />
+    <Herramientas />
+    <Portafolio />
+    <GitHub />
+    <Contacto />
+  </main>
+</Base>

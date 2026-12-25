@@ -1,0 +1,275 @@
+---
+import Logo from "./Logo.astro";
+import { enlaces } from "../data/perfil.js";
+import { inicio } from "../data/inicio.js";
+---
+
+<header id="inicio">
+  <canvas id="flujo" aria-hidden="true"></canvas>
+  <div class="velo" aria-hidden="true"></div>
+
+  <div class="contenido">
+    <p class="nombre">
+      <span>JUAN</span>
+      <Logo size={58} />
+      <span>QUINTERO</span>
+    </p>
+    <div class="titular">
+      <span class="etiqueta">Hola</span>
+      <h1>{inicio.titulo}</h1>
+    </div>
+    <p class="resumen" set:html={inicio.texto} />
+    <p class="remate">{inicio.remate}</p>
+    <div class="acciones">
+      <a class="boton" href="#proyectos">
+        Ver proyectos
+      </a>
+      <a class="boton claro" href={enlaces.cv} download>
+        Descargar CV
+      </a>
+    </div>
+    <p class="redes">
+      <a href={enlaces.linkedin}>LinkedIn</a>
+      <a href={enlaces.github}>GitHub</a>
+      <a href={`mailto:${enlaces.correo}`}>Correo</a>
+    </p>
+  </div>
+
+  <div
+    class="capas"
+    role="group"
+    aria-label="Estado de los datos en la animación"
+  >
+    <button data-capa aria-pressed="true">
+      <b>bronze</b> dato crudo
+    </button>
+    <button data-capa aria-pressed="false">
+      <b>silver</b> dato limpio
+    </button>
+    <button data-capa aria-pressed="false">
+      <b>gold</b> decisión
+    </button>
+  </div>
+
+  <div class="controles">
+    <label>
+      volumen{" "}
+      <input
+        id="volumen"
+        type="range"
+        min="0.3"
+        max="2.5"
+        step="0.1"
+        value="2.5"
+      />
+    </label>
+    <label>
+      ruido{" "}
+      <input id="ruido" type="range" min="0" max="3" step="0.1" value="1.5" />
+    </label>
+    <label>
+      velocidad{" "}
+      <input
+        id="velocidad"
+        type="range"
+        min="0.3"
+        max="3"
+        step="0.1"
+        value="1"
+      />
+    </label>
+  </div>
+</header>
+
+<script>
+  import "../scripts/flujo.js";
+</script>
+
+<style>
+  header {
+    position: relative;
+    min-height: calc(100svh - 64px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .velo {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 470px 300px at 50% 45%,
+      #fff 66%,
+      transparent
+    );
+  }
+  .contenido {
+    position: relative;
+    padding: 24px 20px 130px;
+    text-align: center;
+  }
+  .nombre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 21px;
+    letter-spacing: 1px;
+    margin-bottom: 34px;
+  }
+  .nombre span {
+    flex: 1;
+  }
+  .nombre span:first-child {
+    text-align: right;
+  }
+  .nombre span:last-child {
+    text-align: left;
+  }
+  .titular {
+    position: relative;
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .titular .etiqueta {
+    position: absolute;
+    left: -22px;
+    top: -26px;
+  }
+  h1 {
+    font-size: clamp(34px, 4.6vw, 50px);
+    line-height: 1.2;
+  }
+  .resumen {
+    max-width: 520px;
+    margin: 22px auto 16px;
+    line-height: 1.75;
+  }
+  .remate {
+    font: 700 21px/1.35 var(--titulos);
+    margin-bottom: 28px;
+    text-wrap: balance;
+  }
+  .acciones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .redes {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .redes a {
+    color: var(--suave);
+    text-decoration: none;
+    padding: 6px 0;
+  }
+  .redes a:hover {
+    color: var(--acento);
+  }
+  .capas {
+    position: absolute;
+    inset: auto 0 14px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .capas button {
+    padding: 8px 12px;
+    border: 0;
+    border-top: 2px solid var(--linea);
+    background: none;
+    font: 400 13px/1.4 var(--mono);
+    color: var(--suave);
+    cursor: pointer;
+    transition:
+      border-color 0.4s,
+      color 0.4s;
+  }
+  .capas b {
+    font-weight: 500;
+  }
+  .capas button[aria-pressed="true"] {
+    color: var(--tinta);
+    border-color: var(--bronce);
+  }
+  .capas button:nth-child(2)[aria-pressed="true"] {
+    border-color: var(--plata);
+  }
+  .capas button:nth-child(3)[aria-pressed="true"] {
+    border-color: var(--oro);
+  }
+  .controles {
+    position: absolute;
+    left: 20px;
+    bottom: 14px;
+    display: grid;
+    gap: 4px;
+  }
+  label {
+    display: grid;
+    grid-template-columns: 82px 84px;
+    align-items: center;
+    font: 400 12px/1.5 var(--mono);
+    color: var(--suave);
+  }
+  input {
+    appearance: none;
+    width: 84px;
+    height: 18px;
+    margin: 0;
+    background: linear-gradient(var(--tinta), var(--tinta)) center / 100% 1.5px
+      no-repeat;
+    cursor: pointer;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--tinta);
+  }
+  input::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--tinta);
+  }
+  @media (max-width: 700px) {
+    .controles {
+      display: none;
+    }
+    .capas {
+      gap: 2px;
+    }
+    .capas button {
+      padding: 8px 6px;
+      font-size: 12px;
+    }
+    .capas b {
+      display: block;
+    }
+    .velo {
+      background: radial-gradient(
+        ellipse 320px 330px at 50% 44%,
+        #fff 72%,
+        transparent
+      );
+    }
+    .titular .etiqueta {
+      left: 0;
+    }
+    .contenido {
+      padding-bottom: 150px;
+    }
+  }
+</style>

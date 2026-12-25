@@ -1,0 +1,261 @@
+---
+import Pieza from "./Pieza.astro";
+import datos from "../data/nova.json";
+
+const W = 120,
+  H = 56;
+const ultimo = datos.dias.length - 1;
+const celdas = datos.materiales.map((m) => {
+  const tope = Math.max(...m.stock);
+  const x = (i: number) => ((i * W) / ultimo).toFixed(1);
+  const linea = m.stock
+    .map(
+      (v, i) =>
+        `${i ? "L" : "M"}${x(i)} ${(H - (v * (H - 4)) / tope).toFixed(1)}`,
+    )
+    .join("");
+  return {
+    ...m,
+    linea,
+    bajos: m.stock.flatMap((v, i) => (v < m.minimo ? [x(i)] : [])),
+  };
+});
+const familias: Record<string, string> = {
+  INJECTION: "inyección",
+  PAINTED: "pintura",
+  ASSEMBLY: "ensamble",
+};
+---
+
+<Pieza
+  id="nova"
+  ancha
+  titulo="Nova Analytics: una fábrica en 194 días"
+  repo="https://github.com/Juancho-00/nova-analytics-project"
+  cifras={[
+    ["1,152", "pedidos simulados"],
+    ["94.1%", "despachos a tiempo"],
+    ["2.88%", "unidades rechazadas"],
+  ]}
+  tecnologias={["Azure SQL", "Blob Storage", "T-SQL", "Python", "Power BI"]}
+  nota="Empresa ficticia. Es la corrida real del simulador, del 2 de enero al 3 de octubre de 2026. El reporte de Power BI está en construcción."
+>
+  <div class="cabeza">
+    <p class="titulo">Inventario por material</p>
+    <p class="titulo" id="nova-dia" role="status"></p>
+  </div>
+  {[1, 2].map((planta) => (
+    <div class="planta">
+      <h4>{planta === 1 ? "Bilbao" : "Madrid"}</h4>
+      <div class="celdas">
+        {celdas.map(
+          (c, k) =>
+            c.planta === planta && (
+              <div class="celda" data-k={k}>
+                <p>
+                  <b>{c.codigo}</b> {familias[c.familia]}
+                </p>
+                <svg
+                  viewBox={`0 0 ${W} ${H}`}
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path class="fondo" d={c.linea} />
+                  <g
+                    style={`clip-path: inset(0 calc(100% - var(--avance)) 0 0)`}
+                    class="hecho"
+                  >
+                    <path class="area" d={`${c.linea}L${W} ${H}L0 ${H}Z`} />
+                    <path class="linea" d={c.linea} />
+                    {c.bajos.map((x) => (
+                      <rect x={x} y={H - 7} width="1.2" height="7" />
+                    ))}
+                  </g>
+                </svg>
+                <p class="stock"></p>
+              </div>
+            ),
+        )}
+      </div>
+    </div>
+  ))}
+  <div class="mandos">
+    <button class="boton" id="nova-play">
+      Reproducir
+    </button>
+    <input
+      id="nova-dias"
+      type="range"
+      min="0"
+      max={ultimo}
+      value={ultimo}
+      aria-label="Día de la simulación"
+    />
+  </div>
+  <p class="resumen" id="nova-resumen"></p>
+
+  <p slot="texto">
+    Escribí un simulador que hace vivir a un fabricante de autopartes: entran
+    pedidos, se produce por turnos, se despacha y, cuando el inventario
+    proyectado baja del mínimo, se lanza una orden de producción. Reproduce los
+    días y busca{" "}
+    <strong>las marcas rojas: todas están en la planta de Bilbao.</strong>
+  </p>
+</Pieza>
+
+<script>
+  import datos from "../data/nova.json";
+  const dias = document.getElementById("nova-dias") as HTMLInputElement;
+  const play = document.getElementById("nova-play") as HTMLButtonElement;
+  const poner = (id: string, t: string) =>
+    (document.getElementById(id)!.textContent = t);
+  const miles = new Intl.NumberFormat("en-US");
+  const fecha = new Intl.DateTimeFormat("es-CO", {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+  const celdas = [...document.querySelectorAll<HTMLElement>(".celda")];
+  const ultimo = datos.dias.length - 1;
+  let reloj = 0;
+
+  function pintar() {
+    const d = Number(dias.value);
+    let bajos = 0,
+      ordenes = 0;
+    for (const celda of celdas) {
+      const m = datos.materiales[Number(celda.dataset.k)];
+      const bajo = m.stock[d] < m.minimo;
+      bajos += Number(bajo);
+      ordenes += m.ordenes.filter(([dia]) => dia <= d).length;
+      celda.classList.toggle("bajo", bajo);
+      celda.style.setProperty("--avance", `${(d * 100) / ultimo}%`);
+      celda.querySelector(".stock")!.textContent =
+        `${miles.format(m.stock[d])} / mín. ${m.minimo}`;
+    }
+    const cuando = fecha.format(new Date(datos.dias[d]));
+    poner("nova-dia", cuando);
+    dias.setAttribute("aria-valuetext", cuando);
+    poner(
+      "nova-resumen",
+      `${ordenes} órdenes de producción lanzadas. ${bajos === 0 ? "Ningún material" : bajos === 1 ? "1 material" : `${bajos} materiales`} por debajo de su mínimo este día.`,
+    );
+  }
+  function parar() {
+    clearInterval(reloj);
+    reloj = 0;
+    play.textContent = "Reproducir";
+  }
+  play.addEventListener("click", () => {
+    if (reloj) return parar();
+    if (Number(dias.value) === ultimo) dias.value = "0";
+    play.textContent = "Pausar";
+    reloj = window.setInterval(() => {
+      dias.value = String(Number(dias.value) + 1);
+      pintar();
+      if (Number(dias.value) === ultimo) parar();
+    }, 70);
+  });
+  dias.addEventListener("input", () => {
+    parar();
+    pintar();
+  });
+  pintar();
+</script>
+
+<style>
+  .cabeza {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .titulo {
+    font: 400 13px/1.5 var(--mono);
+  }
+  .planta {
+    margin-top: 18px;
+  }
+  h4 {
+    margin: 0 0 8px;
+    font: 700 15px/1.3 var(--titulos);
+  }
+  .celdas {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .celda p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--suave);
+  }
+  .celda b {
+    font-weight: 500;
+    color: var(--tinta);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 56px;
+    margin: 4px 0;
+    border-bottom: 1px solid #b8c4d2;
+  }
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+  .fondo {
+    fill: none;
+    stroke: #dde5ee;
+  }
+  .area {
+    fill: var(--acento);
+    opacity: 0.14;
+  }
+  .linea {
+    fill: none;
+    stroke: var(--acento);
+    stroke-width: 1.3;
+  }
+  rect {
+    fill: var(--error);
+  }
+  .hecho {
+    transform-box: view-box;
+  }
+  .celda.bajo .stock {
+    color: var(--error);
+    font-weight: 500;
+  }
+  .mandos {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .mandos .boton {
+    width: 116px;
+    flex: none;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--boton);
+    cursor: pointer;
+  }
+  .resumen {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--suave);
+  }
+  @media (max-width: 760px) {
+    .celdas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 12px;
+    }
+    .celda b {
+      display: block;
+    }
+  }
+</style>

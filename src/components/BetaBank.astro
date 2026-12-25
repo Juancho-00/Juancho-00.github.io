@@ -1,0 +1,248 @@
+---
+import Pieza from "./Pieza.astro";
+import datos from "../data/beta-bank.json";
+
+const ancho = 440,
+  alto = 190;
+const paso = ancho / datos.sequedan.length;
+const tope = Math.max(...datos.sequedan.map((n, i) => n + datos.sevan[i]));
+const escala = (n: number) => (n * (alto - 10)) / tope;
+const barras = datos.sequedan.map((q, i) => ({
+  x: i * paso + 0.5,
+  q: escala(q),
+  s: escala(datos.sevan[i]),
+}));
+---
+
+<Pieza
+  id="beta-bank"
+  titulo="Beta Bank: ¿a quién llamar?"
+  repo="https://github.com/Juancho-00/tripleten-data-science/tree/main/Sprint%2011%20-%20Proyecto%2011"
+  cifras={[
+    ["0.64", "F1 en prueba"],
+    ["0.87", "AUC-ROC"],
+    ["10,000", "clientes"],
+  ]}
+  tecnologias={["Python", "scikit-learn", "pandas"]}
+  nota="Predicciones reales del modelo sobre los 2,000 clientes de prueba. El costo es un supuesto que tú eliges: cada llamada vale 1 y se asume que retiene al cliente."
+>
+  <p class="titulo">Probabilidad de irse, según el modelo</p>
+  <svg
+    id="bb-grafico"
+    viewBox={`0 0 ${ancho} ${alto}`}
+    role="img"
+    aria-label="Histograma de la probabilidad de abandono de 2,000 clientes"
+  >
+    {barras.map((b) => (
+      <g class="barra">
+        <rect
+          class="queda"
+          x={b.x}
+          y={alto - b.q}
+          width={paso - 1}
+          height={b.q}
+        />
+        <rect
+          class="va"
+          x={b.x}
+          y={alto - b.q - b.s}
+          width={paso - 1}
+          height={b.s}
+        />
+      </g>
+    ))}
+    <line id="bb-linea" y1="0" y2={alto} />
+  </svg>
+  <input
+    id="bb-umbral"
+    type="range"
+    min="0.1"
+    max="0.9"
+    step="0.02"
+    value={datos.elegido}
+    aria-label="Umbral a partir del cual se llama al cliente"
+  />
+  <p class="leyenda">
+    <span class="c-queda">se quedó</span>
+    <span class="c-va">se fue</span>
+    <span class="umbral">
+      llamar desde <b id="bb-valor"></b>
+    </span>
+  </p>
+
+  <div class="lecturas" aria-live="polite">
+    <p>
+      <b id="bb-detecta"></b> de 430 clientes que se iban, detectados
+    </p>
+    <p>
+      <b id="bb-falsos"></b> llamadas a clientes que se quedaban
+    </p>
+  </div>
+
+  <label class="costo">
+    Perder un cliente cuesta <b id="bb-veces"></b> llamadas
+    <input id="bb-costo" type="range" min="1" max="20" step="1" value="5" />
+  </label>
+  <p class="veredicto" id="bb-veredicto"></p>
+  <button class="boton" id="bb-ir">
+    Ir al umbral más barato
+  </button>
+
+  <div slot="texto">
+    <p>
+      El modelo dice qué tan probable es que un cliente se vaya. Desde qué
+      probabilidad llamarlo ya no es una pregunta técnica:{" "}
+      <strong>es una pregunta de plata.</strong>
+    </p>
+    <p style="margin-top: 12px">
+      Mueve el umbral, cambia el costo de perder un cliente y mira cómo cambia
+      la mejor decisión.
+    </p>
+  </div>
+</Pieza>
+
+<script>
+  import datos from "../data/beta-bank.json";
+  const $ = <T extends Element>(id: string) =>
+    document.getElementById(id) as unknown as T;
+  const umbral = $<HTMLInputElement>("bb-umbral"),
+    costo = $<HTMLInputElement>("bb-costo"),
+    ir = $<HTMLButtonElement>("bb-ir");
+  const linea = $<SVGLineElement>("bb-linea");
+  const barras = [...document.querySelectorAll("#bb-grafico .barra")];
+  const miles = new Intl.NumberFormat("en-US");
+  type Punto = (typeof datos.umbrales)[number];
+  const total = (p: Punto) => p.vp + p.fp + p.fn * Number(costo.value);
+
+  function pintar() {
+    const u = Number(umbral.value);
+    const p = datos.umbrales.reduce((a, b) =>
+      Math.abs(b.u - u) < Math.abs(a.u - u) ? b : a,
+    );
+    const mejor = datos.umbrales.reduce((a, b) =>
+      total(b) < total(a) ? b : a,
+    );
+    linea.setAttribute("x1", String(u * 440));
+    linea.setAttribute("x2", String(u * 440));
+    barras.forEach((b, i) =>
+      b.classList.toggle("fuera", (i + 0.5) / barras.length < u),
+    );
+    $("bb-valor").textContent = u.toFixed(2);
+    $("bb-detecta").textContent = String(p.vp);
+    $("bb-falsos").textContent = miles.format(p.fp);
+    $("bb-veces").textContent = costo.value;
+    const extra = total(p) - total(mejor);
+    $("bb-veredicto").textContent =
+      extra === 0
+        ? `Este es el umbral más barato: cuesta ${miles.format(total(p))} llamadas.`
+        : `Aquí la decisión cuesta ${miles.format(total(p))} llamadas, ${miles.format(extra)} más que en el umbral más barato (${mejor.u.toFixed(2)}).`;
+    ir.disabled = extra === 0;
+    ir.dataset.u = String(mejor.u);
+  }
+  umbral.addEventListener("input", pintar);
+  costo.addEventListener("input", pintar);
+  ir.addEventListener("click", () => {
+    umbral.value = ir.dataset.u!;
+    pintar();
+  });
+  pintar();
+</script>
+
+<style>
+  .titulo {
+    font: 400 13px/1.5 var(--mono);
+    margin-bottom: 14px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid #b8c4d2;
+  }
+  .queda {
+    fill: #b4c1d0;
+  }
+  .va {
+    fill: var(--acento);
+  }
+  .barra {
+    transition: opacity 0.15s;
+  }
+  .barra.fuera {
+    opacity: 0.35;
+  }
+  line {
+    stroke: var(--tinta);
+    stroke-width: 2;
+  }
+  input {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--boton);
+    height: 28px;
+    cursor: pointer;
+  }
+  /* El carril va de 0.10 a 0.90: se recorta para que el control quede bajo la línea */
+  #bb-umbral {
+    display: block;
+    width: calc(80% + 16px);
+    margin-left: calc(10% - 8px);
+  }
+  .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 13px;
+    color: var(--suave);
+  }
+  .leyenda span::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    background: #b4c1d0;
+  }
+  .leyenda .c-va::before {
+    background: var(--acento);
+  }
+  .leyenda .umbral {
+    margin-left: auto;
+    color: var(--tinta);
+  }
+  .leyenda .umbral::before {
+    display: none;
+  }
+  .lecturas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 18px 0;
+    padding-block: 14px;
+    border-block: 1px solid var(--linea);
+  }
+  .lecturas p {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--suave);
+  }
+  .lecturas b {
+    display: block;
+    font: 700 26px/1.2 var(--titulos);
+    color: var(--tinta);
+  }
+  .costo {
+    display: block;
+    font-size: 15px;
+  }
+  .veredicto {
+    min-height: 48px;
+    margin: 6px 0 14px;
+    font-size: 14px;
+    color: var(--suave);
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+const { etiqueta, titulo, enlace } = Astro.props;
+---
+
+<span class="etiqueta">{etiqueta}</span>
+<div class="encabezado">
+  <h2>{titulo}</h2>
+  {enlace && (
+    <a href={enlace.destino}>
+      {enlace.texto}
+      <span aria-hidden="true"> ↗</span>
+    </a>
+  )}
+</div>
+
+<style>
+  .encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  a {
+    flex: none;
+    font-size: 14px;
+    color: var(--suave);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--acento);
+  }
+</style>

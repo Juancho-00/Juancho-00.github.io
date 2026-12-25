@@ -1,0 +1,28 @@
+{
+  "name": "portfolio_original",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Juancho-00/juancho-00.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Juancho-00/juancho-00.github.io/issues"
+  },
+  "homepage": "https://github.com/Juancho-00/juancho-00.github.io#readme",
+  "dependencies": {
+    "@fontsource/bitter": "^6.0.0",
+    "@fontsource/fira-mono": "^6.0.0",
+    "@fontsource/roboto": "^6.0.0",
+    "astro": "^7.5.3"
+  }
+}

@@ -1,0 +1,258 @@
+---
+import Pieza from "./Pieza.astro";
+---
+
+<Pieza
+  id="walmart"
+  titulo="Walmart Lakehouse"
+  repo="https://github.com/Juancho-00/walmart-lakehouse-ml"
+  cifras={[
+    ["30,021", "líneas de pedido"],
+    ["6", "tareas diarias"],
+    ["4", "tablas con historial"],
+  ]}
+  tecnologias={[
+    "Databricks",
+    "dbt",
+    "Airflow",
+    "AWS S3",
+    "PostgreSQL",
+    "Docker",
+  ]}
+  nota="Simulación de una prueba de fallo real del proyecto. Los datos son sintéticos y la fase de machine learning está pendiente."
+>
+  <div class="titulo-dag">
+    <span>walmart_diario</span>
+    <span id="estado" role="status">
+      a diario, 9:00&nbsp;a.&nbsp;m.
+    </span>
+  </div>
+  <ol>
+    <li class="par">
+      <div class="tarea" data-tarea="bronze" style="--capa: var(--bronce)">
+        <b>bronze</b>
+        <small>PostgreSQL</small>
+      </div>
+      <div
+        class="tarea"
+        data-tarea="bronze_reviews"
+        style="--capa: var(--bronce)"
+      >
+        <b>bronze_reviews</b>
+        <small>AWS S3</small>
+      </div>
+    </li>
+    <li>
+      <div class="tarea" data-tarea="freshness">
+        <b>freshness</b>
+        <small>¿datos de hoy?</small>
+      </div>
+    </li>
+    <li>
+      <div class="tarea" data-tarea="silver" style="--capa: var(--plata)">
+        <b>silver</b>
+        <small>limpieza y tests</small>
+      </div>
+    </li>
+    <li>
+      <div class="tarea" data-tarea="snapshots" style="--capa: var(--oro)">
+        <b>snapshots</b>
+        <small>historial SCD2</small>
+      </div>
+    </li>
+    <li>
+      <div class="tarea" data-tarea="gold" style="--capa: var(--oro)">
+        <b>gold</b>
+        <small>esquema estrella</small>
+      </div>
+    </li>
+  </ol>
+  <div class="mandos">
+    <button class="boton" id="correr">
+      Ejecutar
+    </button>
+    <button class="boton claro" id="romper">
+      Romper silver
+    </button>
+  </div>
+  <p class="explica" id="explica">
+    Ejecuta el pipeline o rompe un test de silver para ver qué pasa después.
+  </p>
+  <p slot="texto">
+    Un pipeline diario que prefiere detenerse antes que guardar un dato malo. Si
+    un test falla en silver, el historial de clientes, productos y tiendas no se
+    toca.
+  </p>
+</Pieza>
+
+<script>
+  const tareas = [
+    "bronze",
+    "bronze_reviews",
+    "freshness",
+    "silver",
+    "snapshots",
+    "gold",
+  ];
+  const etapas = [
+    ["bronze", "bronze_reviews"],
+    ["freshness"],
+    ["silver"],
+    ["snapshots"],
+    ["gold"],
+  ];
+  const nodo = (t: string) =>
+    document.querySelector<HTMLElement>(`[data-tarea="${t}"]`)!;
+  const poner = (t: string, estado: string) =>
+    (nodo(t).dataset.estado = estado);
+  const texto = (id: string, valor: string) =>
+    (document.getElementById(id)!.textContent = valor);
+  const correr = document.getElementById("correr") as HTMLButtonElement;
+  const romper = document.getElementById("romper") as HTMLButtonElement;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const espera = (ms: number) =>
+    new Promise((r) => setTimeout(r, quieto ? 0 : ms));
+  let falloPrevio = false;
+
+  async function ejecutar(falla: boolean) {
+    correr.disabled = romper.disabled = true;
+    // Tras un fallo, la corrida se recupera desde silver sin repetir la ingesta
+    const desde = falloPrevio && !falla ? 2 : 0;
+    const recuperada = desde > 0;
+    tareas.forEach((t) => {
+      if (!etapas.slice(0, desde).flat().includes(t)) poner(t, "");
+    });
+    texto("estado", "en ejecución");
+    for (const etapa of etapas.slice(desde)) {
+      etapa.forEach((t) => poner(t, "corre"));
+      await espera(750);
+      if (falla && etapa[0] === "silver") {
+        poner("silver", "falla");
+        poner("snapshots", "omitida");
+        poner("gold", "omitida");
+        texto("estado", "detenido en silver");
+        texto(
+          "explica",
+          "Un test falló en silver. Snapshots y gold no se ejecutan, así que el historial queda intacto. Pulsa «Corregir y seguir».",
+        );
+        correr.textContent = "Corregir y seguir";
+        falloPrevio = true;
+        correr.disabled = romper.disabled = false;
+        return;
+      }
+      etapa.forEach((t) => poner(t, "bien"));
+    }
+    texto("estado", "completo");
+    texto(
+      "explica",
+      recuperada
+        ? "La corrida se recuperó desde silver, sin repetir la ingesta."
+        : "Todo pasó: los datos de hoy ya están en el esquema estrella.",
+    );
+    correr.textContent = "Ejecutar";
+    falloPrevio = false;
+    correr.disabled = romper.disabled = false;
+  }
+  correr.addEventListener("click", () => ejecutar(false));
+  romper.addEventListener("click", () => ejecutar(true));
+</script>
+
+<style>
+  .titulo-dag {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font: 400 13px/1.5 var(--mono);
+  }
+  #estado {
+    color: var(--suave);
+    text-align: right;
+  }
+  ol {
+    list-style: none;
+    margin: 18px 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+  li {
+    position: relative;
+  }
+  li + li::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -18px;
+    height: 18px;
+    border-left: 1.5px solid #b8c4d2;
+  }
+  .par {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .tarea {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--linea);
+    border-top: 3px solid var(--capa, #cbd5e1);
+    background: #fff;
+    transition:
+      background 0.25s,
+      opacity 0.25s;
+  }
+  .tarea b {
+    font: 500 14px/1.5 var(--mono);
+  }
+  .tarea small {
+    font-size: 13px;
+    color: var(--suave);
+  }
+  .tarea[data-estado="corre"] {
+    background: #f1f5f9;
+    animation: pulso 0.75s infinite alternate;
+  }
+  .tarea[data-estado="bien"] {
+    background: #e6f4ef;
+  }
+  .tarea[data-estado="bien"] b::after {
+    content: " ✓";
+    color: var(--acento);
+  }
+  .tarea[data-estado="falla"] {
+    background: #fdecea;
+    border-color: var(--error);
+  }
+  .tarea[data-estado="falla"] b::after {
+    content: " ✕";
+    color: var(--error);
+  }
+  .tarea[data-estado="omitida"] {
+    border-style: dashed;
+    opacity: 0.55;
+  }
+  @keyframes pulso {
+    to {
+      background: #dde6f0;
+    }
+  }
+  .mandos {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mandos button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .explica {
+    min-height: 66px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--suave);
+  }
+</style>
