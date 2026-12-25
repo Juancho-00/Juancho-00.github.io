@@ -1,0 +1,55 @@
+:root {
+  --tinta: #070b1a;
+  --boton: #0f172a;
+  --suave: #5b6b82;
+  --linea: #e2e8f0;
+  --franja: #f6f9fc;
+  --chip: #eef3f9;
+  --acento: #2f8f76;
+  --bronce: #a8683c;
+  --plata: #8592a3;
+  --oro: #c99a1e;
+  --error: #c8402f;
+  --titulos: 'Bitter', Georgia, serif;
+  --texto: 'Roboto', system-ui, sans-serif;
+  --mono: 'Fira Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: #fff; color: var(--tinta); font: 400 16px/1.6 var(--texto); }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 700; margin: 0; text-wrap: balance; }
+h2 { font-size: 30px; line-height: 1.2; }
+p { margin: 0; }
+a { color: inherit; }
+.contenedor { width: min(892px, 100% - 40px); margin-inline: auto; }
+.seccion { padding-block: 96px; }
+.franja { background: var(--franja); }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 16px; border: 0; border-radius: 5px;
+  background: var(--boton); color: #fff; cursor: pointer;
+  font: 500 14px/1 var(--titulos); text-decoration: none; transition: background .15s;
+}
+.boton:hover { background: #27324a; }
+.boton.claro { background: var(--chip); color: var(--boton); }
+.boton.claro:hover { background: #dfe8f2; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+/* Etiqueta que se escribe sola encima de cada título */
+.etiqueta {
+  display: inline-block; min-height: 24px; padding: 2px 8px; background: var(--chip);
+  color: var(--acento); font: 400 14px/20px var(--mono);
+}
+.etiqueta::after { content: ''; display: inline-block; width: 2px; height: 15px; margin-left: 1px; background: var(--acento); vertical-align: -3px; animation: cursor 1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }
+
+.encabezado { border-bottom: 1px solid var(--linea); padding-bottom: 14px; margin: 6px 0 20px; }
+.entrada { max-width: 760px; font-size: 17px; }
+
+@media (max-width: 640px) { .seccion { padding-block: 72px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

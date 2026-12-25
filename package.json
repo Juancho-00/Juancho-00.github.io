@@ -20,6 +20,9 @@
   },
   "homepage": "https://github.com/Juancho-00/juancho-00.github.io#readme",
   "dependencies": {
+    "@fontsource/bitter": "^6.0.0",
+    "@fontsource/fira-mono": "^6.0.0",
+    "@fontsource/roboto": "^6.0.0",
     "astro": "^7.5.3"
   }
 }
