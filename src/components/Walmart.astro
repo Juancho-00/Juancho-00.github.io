@@ -4,22 +4,23 @@ import Pieza from "./Pieza.astro";
 
 <Pieza
   id="walmart"
-  titulo="Walmart Lakehouse"
+  titulo="Walmart Lakehouse + ML"
   repo="https://github.com/Juancho-00/walmart-lakehouse-ml"
   cifras={[
     ["30,021", "líneas de pedido"],
-    ["6", "tareas diarias"],
+    ["7", "tareas diarias"],
     ["4", "tablas con historial"],
   ]}
   tecnologias={[
     "Databricks",
     "dbt",
     "Airflow",
+    "MLflow",
     "AWS S3",
     "PostgreSQL",
     "Docker",
   ]}
-  nota="Simulación de una prueba de fallo real del proyecto. Los datos son sintéticos y la fase de machine learning está pendiente."
+  nota="Simulación basada en una prueba de fallo real del proyecto. La alerta por correo se agregó después y se probó aparte. Los datos son sintéticos."
 >
   <div class="titulo-dag">
     <span>walmart_diario</span>
@@ -66,6 +67,12 @@ import Pieza from "./Pieza.astro";
         <small>esquema estrella</small>
       </div>
     </li>
+    <li>
+      <div class="tarea" data-tarea="pronostico" style="--capa: var(--acento)">
+        <b>pronostico</b>
+        <small>demanda de hoy</small>
+      </div>
+    </li>
   </ol>
   <div class="mandos">
     <button class="boton" id="correr">
@@ -81,7 +88,9 @@ import Pieza from "./Pieza.astro";
   <p slot="texto">
     Un pipeline diario que prefiere detenerse antes que guardar un dato malo. Si
     un test falla en silver, el historial de clientes, productos y tiendas no se
-    toca.
+    toca. Al final pronostica la demanda del día por categoría: un promedio de
+    28 días igualó a modelos más complejos (MAE de 9.48 frente a 9.54 de
+    Poisson), así que ese quedó en uso.
   </p>
 </Pieza>
 
@@ -93,6 +102,7 @@ import Pieza from "./Pieza.astro";
     "silver",
     "snapshots",
     "gold",
+    "pronostico",
   ];
   const etapas = [
     ["bronze", "bronze_reviews"],
@@ -100,6 +110,7 @@ import Pieza from "./Pieza.astro";
     ["silver"],
     ["snapshots"],
     ["gold"],
+    ["pronostico"],
   ];
   const nodo = (t: string) =>
     document.querySelector<HTMLElement>(`[data-tarea="${t}"]`)!;
@@ -130,10 +141,11 @@ import Pieza from "./Pieza.astro";
         poner("silver", "falla");
         poner("snapshots", "omitida");
         poner("gold", "omitida");
+        poner("pronostico", "omitida");
         texto("estado", "detenido en silver");
         texto(
           "explica",
-          "Un test falló en silver. Snapshots y gold no se ejecutan, así que el historial queda intacto. Pulsa «Corregir y seguir».",
+          "Un test falló en silver y llega un correo con la tarea que falló. Lo que sigue no se ejecuta, así que el historial queda intacto. Pulsa «Corregir y seguir».",
         );
         correr.textContent = "Corregir y seguir";
         falloPrevio = true;
@@ -147,7 +159,7 @@ import Pieza from "./Pieza.astro";
       "explica",
       recuperada
         ? "La corrida se recuperó desde silver, sin repetir la ingesta."
-        : "Todo pasó: los datos de hoy ya están en el esquema estrella.",
+        : "Todo pasó: las ventas ya están en el esquema estrella y el pronóstico de hoy está listo.",
     );
     correr.textContent = "Ejecutar";
     falloPrevio = false;

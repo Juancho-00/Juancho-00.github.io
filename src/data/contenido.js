@@ -79,7 +79,7 @@ export const categorias = [
   { id: 'ml', texto: 'Machine learning' },
 ];
 export const proyectos = [
-  { id: 'walmart', tipo: 'ingenieria', titulo: 'Walmart Lakehouse', texto: 'Un pipeline diario que se detiene antes de guardar un dato malo.', destino: github + 'walmart-lakehouse-ml' },
+  { id: 'walmart', tipo: 'ingenieria', titulo: 'Walmart Lakehouse + ML', texto: 'Un pipeline diario que se detiene antes de guardar un dato malo y pronostica la demanda.', destino: github + 'walmart-lakehouse-ml' },
   { id: 'nova', tipo: 'ingenieria', titulo: 'Nova Analytics', texto: 'Una fábrica simulada día a día sobre Azure SQL.', destino: github + 'nova-analytics-project' },
   { id: 'warehouse', tipo: 'ingenieria', titulo: 'SQL Data Warehouse', texto: 'ERP y CRM unidos en un esquema estrella en SQL Server.', destino: github + 'sql-data-warehouse' },
   { id: 'zuber', tipo: 'analisis', titulo: 'Zuber', texto: 'Al aeropuerto en sábado: unos 7 minutos más en los dos sábados con lluvia de la muestra.', destino: sprint('08') },
